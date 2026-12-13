@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ficha de Identificación - Acamapichtli</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Georgia', serif;
+      background: #e6d5b8;
+      background-image: radial-gradient(#d4be98 1px, transparent 1px);
+      background-size: 18px 18px;
+      color: #2c1e12;
+      display: flex;
+      justify-content: center;
+      padding: 20px 14px;
+      min-height: 100vh;
+    }
+    .ficha {
+      background: #f5ebd6;
+      border: 2px solid #8c5828;
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 22px 18px;
+      box-shadow: 0 8px 24px rgba(44, 30, 18, 0.18);
+    }
+
+    /* ENCABEZADO CENTRADO */
+    .encabezado-central {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .etiqueta-rol {
+      display: inline-block;
+      background: #7a2e1d;
+      color: #fdf6e7;
+      font-family: sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    h1 {
+      font-size: 28px;
+      color: #3b1c0a;
+      line-height: 1.15;
+    }
+    .periodo {
+      font-size: 15.5px;
+      color: #6e4726;
+      font-weight: bold;
+      margin-top: 6px;
+    }
+
+    /* CABECERA VISUAL Y ZOOM */
+    .cabecera-visual {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      background: #ead9ba;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #c9ad82;
+      margin-bottom: 18px;
+    }
+    .bloque-imagen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .bloque-imagen img {
+      width: 110px;
+      height: 125px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid #8c5828;
+      background: #fff;
+      cursor: zoom-in;
+    }
+    .aviso-zoom {
+      font-family: sans-serif;
+      font-size: 11px;
+      line-height: 1.25;
+      text-align: center;
+      color: #5c3a1e;
+      font-weight: bold;
+      max-width: 110px;
+      cursor: pointer;
+    }
+    .resumen-rapido {
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+
+    /* ACORDEÓN */
+    .acordeon-item {
+      background: #fbf4e4;
+      border: 1px solid #c9ad82;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      overflow: hidden;
+    }
+    .acordeon-btn {
+      width: 100%;
+      background: #ead9ba;
+      border: none;
+      padding: 13px 14px;
+      text-align: left;
+      font-family: sans-serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #3b1c0a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .acordeon-btn:hover {
+      background: #e1ccb0;
+    }
+    .flecha {
+      font-size: 13px;
+      transition: transform 0.25s ease;
+      color: #7a2e1d;
+    }
+    .acordeon-item.abierto .flecha {
+      transform: rotate(90deg);
+    }
+    .acordeon-panel {
+      display: none;
+      padding: 14px 16px;
+      font-size: 15px;
+      line-height: 1.55;
+    }
+    .acordeon-item.abierto .acordeon-panel {
+      display: block;
+      animation: deslizar 0.22s ease;
+    }
+    @keyframes deslizar {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    ul { padding-left: 18px; }
+    li { margin-bottom: 8px; }
+    .cita {
+      font-style: italic;
+      border-left: 3px solid #7a2e1d;
+      padding-left: 10px;
+      margin-top: 8px;
+      color: #4a2d16;
+    }
+
+    /* APARTADO DIFERENCIADO DE TRIVIA */
+    .trivia-box {
+      margin-top: 22px;
+      background: #fff9ec;
+      border: 2px solid #8c5828;
+      border-left: 6px solid #7a2e1d;
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 12px rgba(44, 30, 18, 0.08);
+    }
+    .trivia-etiqueta {
+      display: inline-block;
+      background: #3b1c0a;
+      color: #f5ebd6;
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .trivia-titulo {
+      font-family: sans-serif;
+      font-size: 14.5px;
+      font-weight: bold;
+      color: #7a2e1d;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+    .opcion-quiz {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f5ebd6;
+      border: 1.5px solid #9c6b3b;
+      color: #2c1e12;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 7px;
+      font-family: sans-serif;
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.1s ease;
+    }
+    .opcion-quiz:hover:not(:disabled) {
+      background: #ead9ba;
+      transform: translateX(2px);
+    }
+    .opcion-quiz.correcta { background: #cde5c8; border-color: #3d7a33; font-weight: bold; }
+    .opcion-quiz.incorrecta { background: #f2c6c2; border-color: #a83228; }
+    .feedback {
+      font-family: sans-serif;
+      font-size: 13px;
+      margin-top: 8px;
+      font-weight: bold;
+    }
+
+    /* VISOR DE ZOOM */
+    .visor-zoom {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 6, 0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .visor-zoom.activo {
+      display: flex;
+      animation: aparecerZoom 0.2s ease;
+    }
+    .visor-zoom img {
+      max-width: 92vw;
+      max-height: 85vh;
+      border-radius: 10px;
+      border: 3px solid #f5ebd6;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      background: #fff;
+    }
+    .visor-ayuda {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(245, 235, 214, 0.92);
+      color: #2c1e12;
+      font-family: sans-serif;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 14px;
+      border-radius: 20px;
+      pointer-events: none;
+    }
+    @keyframes aparecerZoom {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ficha">
+    <!-- ENCABEZADO CENTRADO -->
+    <div class="encabezado-central">
+      <span class="etiqueta-rol">Primer tlahtoani de México-Tenochtitlan</span>
+      <h1>ACAMAPICHTLI</h1>
+      <div class="periodo">Vida: c. 1355 – 1395 <br> Gobierno: 1366 – 1391</div>
+    </div>
+
+    <!-- IMAGEN Y RASGO VISIBLE DE ENTRADA -->
+    <div class="cabecera-visual">
+      <div class="bloque-imagen">
+        <img id="fotoFicha" src="acamapichtli.png" alt="Glifo de Acamapichtli" onclick="abrirZoom(this.src, this.alt)">
+        <span class="aviso-zoom" onclick="abrirZoom(document.getElementById('fotoFicha').src, document.getElementById('fotoFicha').alt)">🔍 Toca la imagen para ampliarla</span>
+      </div>
+      <div class="resumen-rapido">
+        <strong>Significado:</strong> "Puñado de cañas" o "el que sujeta las varas en la mano".<br>
+        <strong>Glifo:</strong> Mano sujetando flechas.
+      </div>
+    </div>
+
+    <!-- TARJETAS DESPLEGABLES (ACORDEÓN) -->
+    <div class="acordeon-item abierto">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>¿Quién fue y cuál es su rasgo?</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <ul>
+          <li><strong>Origen:</strong> Hijo de un principal mexica y una princesa de Culhuacán, lo que le dio ascendencia tolteca y legitimidad para gobernar.</li>
+          <li><strong>Nombre y rasgo:</strong> Algunas fuentes indican que su nombre propio era <em>Xilechoz</em>; su glifo es una mano que sujeta cañas o flechas, símbolo de inicio dinástico y ocupación territorial.</li>
+          <li><strong>Perfil inicial:</strong> Asumió el mando alrededor de los 20 años como un guerrero prestigiado y de alta posición social.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acordeon-item">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>Principales hechos y aportes</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <ul>
+          <li><strong>Alianzas políticas:</strong> Fortaleció vínculos con los tepanecas de Azcapotzalco y casó con hijas de 20 señores mexicas para consolidar el poder interno.</li>
+          <li><strong>Organización y crecimiento:</strong> Impulsó la estructura interna y el desarrollo urbano de Tenochtitlan en su etapa inicial.</li>
+          <li><strong>Base del señorío:</strong> Sentó los cimientos políticos y militares del crecimiento posterior de los mexicas.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="acordeon-item">
+      <button class="acordeon-btn" onclick="alternarAcordeon(this)">
+        <span>Legado o frase</span>
+        <span class="flecha">▶</span>
+      </button>
+      <div class="acordeon-panel">
+        <p>A su muerte dejó como sucesor a su hijo <strong>Huitzilíhuitl</strong>. Todos los tlatoanis posteriores descendieron de él, comenzando por su hijo Itzcóatl (tercer gobernante) y sus nietos y bisnietos.</p>
+        <div class="cita">
+          Fundador de la dinastía y de la nobleza gobernante de México-Tenochtitlan.
+        </div>
+      </div>
+    </div>
+
+    <!-- APARTADO DE MINI-TRIVIA -->
+    <div class="trivia-box">
+      <span class="trivia-etiqueta">Reto rápido · Trivia</span>
+      <div class="trivia-titulo">🧠 ¿Qué representa el glifo de Acamapichtli?</div>
+      <button class="opcion-quiz" onclick="responder(this, false)">Un escudo con humo</button>
+      <button class="opcion-quiz" onclick="responder(this, true)">Una mano que sujeta cañas o flechas</button>
+      <button class="opcion-quiz" onclick="responder(this, false)">Un colibrí con plumas</button>
+      <div id="resultado-quiz" class="feedback"></div>
+    </div>
+  </div>
+
+  <!-- VISOR DE ZOOM -->
+  <div id="visorZoom" class="visor-zoom" onclick="cerrarZoom()">
+    <img id="imagenZoom" src="" alt="Vista ampliada">
+    <div class="visor-ayuda">Toca en cualquier lugar para cerrar</div>
+  </div>
+
+  <script>
+    function alternarAcordeon(boton) {
+      const item = boton.parentElement;
+      item.classList.toggle('abierto');
+    }
+
+    function responder(boton, esCorrecta) {
+      const botones = document.querySelectorAll('.opcion-quiz');
+      botones.forEach(b => b.disabled = true);
+      const feedback = document.getElementById('resultado-quiz');
+      if (esCorrecta) {
+        boton.classList.add('correcta');
+        feedback.style.color = '#2b5e23';
+        feedback.textContent = '¡Correcto! Acamapichtli significa "puñado de cañas".';
+      } else {
+        boton.classList.add('incorrecta');
+        feedback.style.color = '#9e261c';
+        feedback.textContent = 'Casi: su glifo es una mano sujetando cañas o flechas.';
+      }
+    }
+
+    function abrirZoom(src, alt) {
+      const visor = document.getElementById('visorZoom');
+      const imgGrande = document.getElementById('imagenZoom');
+      imgGrande.src = src;
+      imgGrande.alt = alt;
+      visor.classList.add('activo');
+    }
+
+    function cerrarZoom() {
+      document.getElementById('visorZoom').classList.remove('activo');
+    }
+  </script>
+
+</body>
+</html>
